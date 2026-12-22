@@ -2342,18 +2342,7 @@ void CHudAmmo::DrawInventoryList()
 				if (badges[idx].active)
 					anyActive = true;
 
-				if (p->iId == WEAPON_HEGRENADE)
-				{
-					badges[idx].r = 255; badges[idx].g = 135; badges[idx].b = 80;
-				}
-				else if (p->iId == WEAPON_FLASHBANG)
-				{
-					badges[idx].r = 195; badges[idx].g = 202; badges[idx].b = 212;
-				}
-				else if (p->iId == WEAPON_SMOKEGRENADE)
-				{
-					badges[idx].r = 195; badges[idx].g = 202; badges[idx].b = 212;
-				}
+				badges[idx].r = 195; badges[idx].g = 202; badges[idx].b = 212;
 				badgesW += badges[idx].width + (idx > 0 ? 4 : 0);
 			}
 
@@ -2370,7 +2359,7 @@ void CHudAmmo::DrawInventoryList()
 
 			const int textY = top + (rowH - textH) / 2;
 			DrawUtils::DrawHudString(rightX - 8 - slotW, textY, rightX - 6, slotLabel,
-				anyActive ? 255 : 145, anyActive ? 190 : 150, anyActive ? 95 : 155);
+				anyActive ? 225 : 145, anyActive ? 232 : 150, anyActive ? 242 : 155);
 
 			int bx = pillX + 8;
 			for (int idx = 0; idx < slots[3].count; ++idx)
@@ -2418,8 +2407,8 @@ void CHudAmmo::DrawInventoryList()
 
 			const int textY = top + (rowH - textH) / 2;
 			const int tr = active ? 238 : (isC4 ? 205 : 185);
-			const int tg = active ? 235 : (isC4 ? 130 : 190);
-			const int tb = active ? 185 : (isC4 ? 105 : 195);
+			const int tg = active ? 242 : (isC4 ? 212 : 190);
+			const int tb = active ? 248 : (isC4 ? 222 : 195);
 			DrawUtils::DrawHudString(pillX + 8, textY, rightX - 12 - slotW, label, tr, tg, tb);
 			DrawUtils::DrawHudString(rightX - 8 - slotW, textY, rightX - 6, slotLabel,
 				active ? 225 : 145, active ? 232 : 150, active ? 242 : 155);
