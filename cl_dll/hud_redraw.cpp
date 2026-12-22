@@ -41,6 +41,42 @@ extern int g_iVisibleMouse;
 
 float HUD_GetFOV(void);
 
+// KERN graphite HUD rail. Native values and game calculations remain untouched.
+static void KERN_DrawHudPanel(int x, int y, int width, int height)
+{
+	if (width <= 0 || height <= 0)
+		return;
+	FillRGBABlend(x, y, width, height, 7, 9, 12, 190);
+	FillRGBABlend(x, y, width, 1, 150, 158, 168, 205);
+	FillRGBABlend(x, y + height - 2, width, 1, 0, 0, 0, 190);
+	FillRGBABlend(x, y, 2, height, 92, 100, 110, 150);
+	FillRGBABlend(x + width - 2, y, 2, height, 0, 0, 0, 170);
+	FillRGBABlend(x + 7, y + height - 4, width - 14, 2, 178, 184, 192, 150);
+}
+
+static void KERN_DrawHudRail(void)
+{
+	if (!CS16_HudStyleModern(CS16_HUD_INVENTORY)
+		|| (gHUD.m_iHideHUDDisplay & HIDEHUD_ALL)
+		|| (gHUD.m_iHideHUDDisplay & HIDEHUD_HEALTH)
+		|| !(gHUD.m_iWeaponBits & (1 << WEAPON_SUIT))
+		|| gEngfuncs.IsSpectateOnly())
+		return;
+
+	const int fontHeight = max(10, gHUD.m_iFontHeight);
+	const int panelHeight = fontHeight + 12;
+	const int panelY = ScreenHeight - fontHeight - fontHeight / 2 - 7;
+	const int edge = 8;
+	const int healthWidth = max(92, min(116, ScreenWidth / 5));
+	const int ammoWidth = max(132, min(164, ScreenWidth / 4));
+	const int timerWidth = max(112, min(136, ScreenWidth / 5));
+
+	KERN_DrawHudPanel(edge, panelY, healthWidth, panelHeight);
+	KERN_DrawHudPanel(ScreenWidth - ammoWidth - edge, panelY, ammoWidth, panelHeight);
+	KERN_DrawHudPanel((ScreenWidth - timerWidth) / 2, panelY, timerWidth, panelHeight);
+}
+
+
 // Think
 void CHud::Think(void)
 {
@@ -115,6 +151,8 @@ int CHud::Redraw(float flTime, int intermission)
 
 	if (m_pCvarDraw->value && (intermission || !(m_iHideHUDDisplay & HIDEHUD_ALL)))
 	{
+		if (!intermission)
+			KERN_DrawHudRail();
 		int hudElementIndex = 0;
 		if (traceThisRedraw)
 			CS16_StartupTrace("CHud::Redraw: HUD list enter");
