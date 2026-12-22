@@ -73,7 +73,7 @@ static void KERN_DrawHudRail(void)
 	const int fontHeight = max(10, gHUD.m_iFontHeight);
 	const int bottomValueY = ScreenHeight - fontHeight - fontHeight / 2;
 	const int edge = 8;
-	const int panelHeight = fontHeight + 24;
+	const int panelHeight = fontHeight + 18;
 	const int panelY = bottomValueY - 14;
 	const int healthWidth = max(174, min(194, ScreenWidth / 4));
 	const int ammoWidth = max(144, min(164, ScreenWidth / 4));
