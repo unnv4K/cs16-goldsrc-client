@@ -771,16 +771,16 @@ int CHudScoreboard :: DrawScoreboard( float fTime )
 		const float heldTime = m_bShowscoresHeld && !m_bForceDraw ? fTime - m_flShowscoresStart : 0.0f;
 		const size_t prefixLength = strlen( heading ) + sizeof( " SERVER: " ) - 1;
 		DrawUtils::DrawHudStringMarquee( NAME_POS_START(), ypos, g_scoreHeadingEnd, serverHeading,
-			prefixLength, heldTime, 255, 140, 0 );
+			prefixLength, heldTime, 190, 198, 208 );
 	}
 	else
-		DrawUtils::DrawHudString( NAME_POS_START(), ypos, g_scoreHeadingEnd, heading, 255, 140, 0 );
+		DrawUtils::DrawHudString( NAME_POS_START(), ypos, g_scoreHeadingEnd, heading, 190, 198, 208 );
 
-	DrawUtils::DrawHudStringReverse( HP_POS_END(), ypos, HP_POS_START(), "HP", 255, 140, 0 );
-	DrawUtils::DrawHudString( MONEY_POS_START(), ypos, MONEY_POS_END(), "MONEY", 255, 140, 0 );
-	DrawUtils::DrawHudStringReverse( KILLS_POS_END(), ypos, KILLS_POS_START(), "KILLS", 255, 140, 0 );
-	DrawUtils::DrawHudStringReverse( DEATHS_POS_END(), ypos, DEATHS_POS_START(), "DEATHS", 255, 140, 0 );
-	DrawUtils::DrawHudStringReverse( PING_POS_END(), ypos, PING_POS_START(), "PING", 255, 140, 0 );
+	DrawUtils::DrawHudStringReverse( HP_POS_END(), ypos, HP_POS_START(), "HP", 190, 198, 208 );
+	DrawUtils::DrawHudString( MONEY_POS_START(), ypos, MONEY_POS_END(), "MONEY", 190, 198, 208 );
+	DrawUtils::DrawHudStringReverse( KILLS_POS_END(), ypos, KILLS_POS_START(), "KILLS", 190, 198, 208 );
+	DrawUtils::DrawHudStringReverse( DEATHS_POS_END(), ypos, DEATHS_POS_START(), "DEATHS", 190, 198, 208 );
+	DrawUtils::DrawHudStringReverse( PING_POS_END(), ypos, PING_POS_START(), "PING", 190, 198, 208 );
 
 	const int separatorY = ystart + separatorOffset;
 	FillScoreboardRect( xstart, separatorY, xend - xstart, 1, 190, 195, 200, 255 );
@@ -1023,7 +1023,7 @@ int CHudScoreboard :: DrawPlayers( int ypos, int rowHeight, int textHeight, int 
 			if ( isSelected ||
 				( !m_selectedPlayer && m_pointerX >= xstart && m_pointerX < xend &&
 					m_pointerY >= contentY && m_pointerY < contentY + contentHeight ) )
-				FillScoreboardRect( xstart + 1, contentY, xend - xstart - 2, contentHeight, 184, 112, 15, 92 );
+				FillScoreboardRect( xstart + 1, contentY, xend - xstart - 2, contentHeight, 110, 120, 132, 72 );
 		}
 
 		CVoiceStatus* const voiceMgr = GetClientVoiceMgr();
