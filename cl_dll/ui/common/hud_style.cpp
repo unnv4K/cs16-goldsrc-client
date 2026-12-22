@@ -103,7 +103,7 @@ void KernHudPreset_f( void )
 {
 	if( gEngfuncs.Cmd_Argc() < 2 )
 	{
-		gEngfuncs.Con_Printf( "usage: kern_hud_preset [classic|graphite|minimal]\\n" );
+		gEngfuncs.Con_Printf( "usage: kern_hud_preset [classic|graphite|minimal]\n" );
 		return;
 	}
 
@@ -111,13 +111,13 @@ void KernHudPreset_f( void )
 	if( !stricmp( preset, "classic" ) )
 	{
 		SetStyle( false );
-		gEngfuncs.Con_Printf( "KERN HUD preset: classic\\n" );
+		gEngfuncs.Con_Printf( "KERN HUD preset: classic\n" );
 		return;
 	}
 
 	if( stricmp( preset, "graphite" ) && stricmp( preset, "minimal" ) )
 	{
-		gEngfuncs.Con_Printf( "usage: kern_hud_preset [classic|graphite|minimal]\\n" );
+		gEngfuncs.Con_Printf( "usage: kern_hud_preset [classic|graphite|minimal]\n" );
 		return;
 	}
 
@@ -143,7 +143,7 @@ void KernHudPreset_f( void )
 		gEngfuncs.Cvar_SetValue( "cl_voice_modern", 1.0f );
 	}
 
-	gEngfuncs.Con_Printf( "KERN HUD preset: %s\\n", preset );
+	gEngfuncs.Con_Printf( "KERN HUD preset: %s\n", preset );
 }
 
 void HudStyle_f( void )
