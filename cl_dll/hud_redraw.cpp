@@ -92,6 +92,26 @@ static void KERN_DrawHudRail(void)
 	KERN_DrawHudPanel(timerX, panelY, timerWidth, panelHeight);
 	KERN_DrawHudLabel(timerX + 8, panelY + 2, timerX + timerWidth - 8, "ROUND");
 
+	// Compact live performance readouts fit into the gaps beside the clock.
+	const int statWidth = max(56, min(64, ScreenWidth / 10));
+	const int fpsX = edge + healthWidth + 8;
+	const int pingX = timerX + timerWidth + 8;
+	const int fps = gHUD.m_flTimeDelta > 0.0001f
+		? min(999, (int)(1.0f / gHUD.m_flTimeDelta + 0.5f)) : 0;
+	const int localPlayer = gHUD.m_Scoreboard.m_iPlayerNum;
+	const int ping = localPlayer > 0 && localPlayer <= MAX_PLAYERS
+		? max(0, min(999, g_PlayerInfoList[localPlayer].ping)) : 0;
+
+	KERN_DrawHudPanel(fpsX, panelY, statWidth, panelHeight);
+	KERN_DrawHudLabel(fpsX + 7, panelY + 2, fpsX + statWidth - 5, "FPS");
+	DrawUtils::DrawHudNumber(fpsX + 7, bottomValueY, DHN_3DIGITS | DHN_DRAWZERO,
+		fps, 220, 226, 234);
+
+	KERN_DrawHudPanel(pingX, panelY, statWidth, panelHeight);
+	KERN_DrawHudLabel(pingX + 7, panelY + 2, pingX + statWidth - 5, "PING");
+	DrawUtils::DrawHudNumber(pingX + 7, bottomValueY, DHN_3DIGITS | DHN_DRAWZERO,
+		ping, 220, 226, 234);
+
 	// Active weapon ammunition.
 	const int ammoX = ScreenWidth - ammoWidth - edge;
 	KERN_DrawHudPanel(ammoX, panelY, ammoWidth, panelHeight);
