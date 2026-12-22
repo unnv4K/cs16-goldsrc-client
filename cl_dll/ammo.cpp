@@ -52,7 +52,7 @@ int g_weaponselect = 0;
 int g_weaponselect_frames = 0;
 int g_iShotsFired;
 
-extern ref_params_t g_lastRefParams; // ñîõðàíÿåòñÿ â V_CalcRefdef
+extern ref_params_t g_lastRefParams; // Ã±Ã®ÃµÃ°Ã Ã­Ã¿Ã¥Ã²Ã±Ã¿ Ã¢ V_CalcRefdef
 
 static Vector s_punchSmooth(0, 0, 0);
 
@@ -1612,18 +1612,18 @@ bool CS16Crosshair_RecoilOffset(int w, int h, float scale, int& dx, int& dy)
 {
 	dx = dy = 0;
 
-	// çàïðåòû
+	// Ã§Ã Ã¯Ã°Ã¥Ã²Ã»
 	if (s_last.intermission || s_last.spectator) return false;
-	if (gHUD.m_iFOV && gHUD.m_iFOV < 89) return false; // çóì
+	if (gHUD.m_iFOV && gHUD.m_iFOV < 89) return false; // Ã§Ã³Ã¬
 
-	// FOV (ãîðèçîíòàëüíûé)
+	// FOV (Ã£Ã®Ã°Ã¨Ã§Ã®Ã­Ã²Ã Ã«Ã¼Ã­Ã»Ã©)
 	const float fovx_deg = gHUD.m_iFOV ? (float)gHUD.m_iFOV
 		: gEngfuncs.pfnGetCvarFloat("default_fov");
 	const float aspect = (float)w / (float)h;
 	const float fovx = fovx_deg * (float)M_PI / 180.0f;
 	const float fovy = 2.0f * atanf(tanf(fovx * 0.5f) / aspect);
 
-	// ñãëàæåííàÿ îòäà÷à
+	// Ã±Ã£Ã«Ã Ã¦Ã¥Ã­Ã­Ã Ã¿ Ã®Ã²Ã¤Ã Ã·Ã 
 	s_punchSm = s_punchSm * 0.5f + Vector(s_last.punchangle) * 0.5f;
 
 	const float dyaw = s_punchSm.y * (float)M_PI / 180.0f;
@@ -1647,7 +1647,7 @@ extern "C" bool V_RecoilCrosshairOffset(int w, int h, int& dx, int& dy)
 	return CS16Crosshair_RecoilOffset(w, h, cl_recoil_crosshair_scale->value, dx, dy);
 }
 
-// helper: çàëèâêà ïðÿìîóãîëüíèêà öâåòîì (TriAPI -> FillRGBA)
+// helper: Ã§Ã Ã«Ã¨Ã¢ÃªÃ  Ã¯Ã°Ã¿Ã¬Ã®Ã³Ã£Ã®Ã«Ã¼Ã­Ã¨ÃªÃ  Ã¶Ã¢Ã¥Ã²Ã®Ã¬ (TriAPI -> FillRGBA)
 static inline void DrawQuad2D(int x1, int y1, int x2, int y2, byte r, byte g, byte b, byte a)
 {
 	if (gEngfuncs.pTriAPI) {
@@ -1666,7 +1666,7 @@ static inline void DrawQuad2D(int x1, int y1, int x2, int y2, byte r, byte g, by
 	}
 }
 
-// çàìåíèòåëè ñòàðûõ âûçîâîâ
+// Ã§Ã Ã¬Ã¥Ã­Ã¨Ã²Ã¥Ã«Ã¨ Ã±Ã²Ã Ã°Ã»Ãµ Ã¢Ã»Ã§Ã®Ã¢Ã®Ã¢
 #define DrawCrosshairSection(x1,y1,x2,y2) DrawQuad2D((x1),(y1),(x2),(y2), cr,cg,cb, ca)
 #define DrawCrosshairPadding(p,a1,b1,a2,b2) DrawQuad2D((a1)-(p),(b1)-(p),(a2)+(p),(b2)+(p), pr,pg,pb, pa)
 
@@ -1701,17 +1701,17 @@ void CHudAmmo::DrawCrosshair(int weaponId)
 	int x1 = x0 + thickness;
 	int y1 = y0 + thickness;
 
-	// öâåò ïðèöåëà èç HUD ïî óìîë÷àíèþ
+	// Ã¶Ã¢Ã¥Ã² Ã¯Ã°Ã¨Ã¶Ã¥Ã«Ã  Ã¨Ã§ HUD Ã¯Ã® Ã³Ã¬Ã®Ã«Ã·Ã Ã­Ã¨Ã¾
 	int r, g, b;
 	DrawUtils::UnpackRGB(r, g, b, gHUD.m_iDefaultHUDColor);
 
 	byte cr = (byte)r;
 	byte cg = (byte)g;
 	byte cb = (byte)b;
-	byte ca = 255; // àëüôà
+	byte ca = 255; // Ã Ã«Ã¼Ã´Ã 
 
-	// öâåò ïîäêëàäêè
-	byte pr = 0, pg = 0, pb = 0, pa = 128; // ïîëóïðîçðà÷íàÿ ïîäëîæêà
+	// Ã¶Ã¢Ã¥Ã² Ã¯Ã®Ã¤ÃªÃ«Ã Ã¤ÃªÃ¨
+	byte pr = 0, pg = 0, pb = 0, pa = 128; // Ã¯Ã®Ã«Ã³Ã¯Ã°Ã®Ã§Ã°Ã Ã·Ã­Ã Ã¿ Ã¯Ã®Ã¤Ã«Ã®Ã¦ÃªÃ 
 
 	if (gEngfuncs.pTriAPI) {
 		auto tri = gEngfuncs.pTriAPI;
@@ -1720,7 +1720,7 @@ void CHudAmmo::DrawCrosshair(int weaponId)
 		tri->RenderMode(xhair_additive->value ? kRenderTransAdd : kRenderTransAlpha);
 	}
 
-	// ÁÅÇ gRenderAPI.* è m_WhiteTex
+	// ÃÃ…Ã‡ gRenderAPI.* Ã¨ m_WhiteTex
 	if (xhair_dot->value)
 		DrawCrosshairSection(x0, y0, x1, y1);
 
@@ -1865,7 +1865,7 @@ void CHudAmmo::DrawCrosshair()
 
 	// drawing
 	int dx = 0, dy = 0;
-	(void)V_RecoilCrosshairOffset(ScreenWidth, ScreenHeight, dx, dy); // èç view.cpp
+	(void)V_RecoilCrosshairOffset(ScreenWidth, ScreenHeight, dx, dy); // Ã¨Ã§ view.cpp
 
 	if (m_bAdditive)
 	{
@@ -2348,11 +2348,11 @@ void CHudAmmo::DrawInventoryList()
 				}
 				else if (p->iId == WEAPON_FLASHBANG)
 				{
-					badges[idx].r = 185; badges[idx].g = 230; badges[idx].b = 255;
+					badges[idx].r = 195; badges[idx].g = 202; badges[idx].b = 212;
 				}
 				else if (p->iId == WEAPON_SMOKEGRENADE)
 				{
-					badges[idx].r = 175; badges[idx].g = 225; badges[idx].b = 185;
+					badges[idx].r = 195; badges[idx].g = 202; badges[idx].b = 212;
 				}
 				badgesW += badges[idx].width + (idx > 0 ? 4 : 0);
 			}
@@ -2364,7 +2364,7 @@ void CHudAmmo::DrawInventoryList()
 
 			FillRGBABlend(pillX, top, pillW, rowH, 10, 12, 14, anyActive ? 185 : 140);
 			if (anyActive)
-				FillRGBABlend(rightX - 3, top, 3, rowH, 255, 175, 45, 240);
+				FillRGBABlend(rightX - 3, top, 3, rowH, 190, 198, 208, 235);
 			else
 				FillRGBABlend(rightX - 3, top, 3, rowH, 160, 165, 170, 110);
 
@@ -2377,7 +2377,7 @@ void CHudAmmo::DrawInventoryList()
 			{
 				const GrenadeBadge& b = badges[idx];
 				if (b.active)
-					FillRGBABlend(bx, top + 2, b.width, rowH - 4, 255, 175, 45, 55);
+					FillRGBABlend(bx, top + 2, b.width, rowH - 4, 190, 198, 208, 55);
 				const int labelW = DrawUtils::HudStringLen(b.text);
 				const int tx = bx + (b.width - labelW) / 2;
 				DrawUtils::DrawHudString(tx, textY, bx + b.width, b.text,
@@ -2410,19 +2410,19 @@ void CHudAmmo::DrawInventoryList()
 
 			FillRGBABlend(pillX, top, pillW, rowH, 10, 12, 14, active ? 190 : 140);
 			if (active)
-				FillRGBABlend(rightX - 3, top, 3, rowH, 255, 175, 45, 240);
+				FillRGBABlend(rightX - 3, top, 3, rowH, 190, 198, 208, 235);
 			else if (isC4)
-				FillRGBABlend(rightX - 3, top, 3, rowH, 255, 80, 55, 220);
+				FillRGBABlend(rightX - 3, top, 3, rowH, 165, 175, 188, 180);
 			else
 				FillRGBABlend(rightX - 3, top, 3, rowH, 160, 165, 170, 110);
 
 			const int textY = top + (rowH - textH) / 2;
-			const int tr = active ? 255 : (isC4 ? 255 : 185);
+			const int tr = active ? 238 : (isC4 ? 205 : 185);
 			const int tg = active ? 235 : (isC4 ? 130 : 190);
 			const int tb = active ? 185 : (isC4 ? 105 : 195);
 			DrawUtils::DrawHudString(pillX + 8, textY, rightX - 12 - slotW, label, tr, tg, tb);
 			DrawUtils::DrawHudString(rightX - 8 - slotW, textY, rightX - 6, slotLabel,
-				active ? 255 : 145, active ? 190 : 150, active ? 95 : 155);
+				active ? 225 : 145, active ? 232 : 150, active ? 242 : 155);
 
 			y -= rowH + gap;
 		}
