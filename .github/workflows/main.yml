@@ -1,5 +1,9 @@
 name: KERN Client - Main Build
 
+concurrency:
+  group: kern-client-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
