@@ -71,33 +71,37 @@ static void KERN_DrawHudRail(void)
 		return;
 
 	const int fontHeight = max(10, gHUD.m_iFontHeight);
-	const int bottomValueY = ScreenHeight - fontHeight - fontHeight / 2;
 	const int edge = 8;
 	const int panelHeight = fontHeight + 18;
-	const int panelY = bottomValueY - 14;
-	const int healthWidth = max(174, min(194, ScreenWidth / 4));
-	const int ammoWidth = max(144, min(164, ScreenWidth / 4));
-	const int timerWidth = max(118, min(138, ScreenWidth / 5));
-	const int moneyWidth = max(124, min(144, ScreenWidth / 5));
-	const int moneyY = MONEY_YPOS - 14;
+	const int panelY = ScreenHeight - panelHeight - 8;
+	const int panelX = edge;
+	const int panelWidth = ScreenWidth - edge * 2;
+	const int valueY = panelY + fontHeight + 5;
+	const int healthEnd = panelX + panelWidth * 22 / 100;
+	const int fpsEnd = panelX + panelWidth * 34 / 100;
+	const int timerEnd = panelX + panelWidth * 54 / 100;
+	const int pingEnd = panelX + panelWidth * 66 / 100;
+	const int ammoEnd = panelX + panelWidth * 84 / 100;
 
-	// Combined health + armor module.
-	KERN_DrawHudPanel(edge, panelY, healthWidth, panelHeight);
-	KERN_DrawHudLabel(edge + 8, panelY + 2, edge + healthWidth / 2 - 4, "HEALTH");
-	KERN_DrawHudLabel(edge + healthWidth / 2 + 5, panelY + 2, edge + healthWidth - 7, "ARMOR");
-	FillRGBABlend(edge + healthWidth / 2, panelY + 4, 1, panelHeight - 9, 105, 113, 124, 110);
+	// One continuous instrument rail: no floating cards or mismatched boxes.
+	FillRGBABlend(panelX, panelY, panelWidth, panelHeight, 7, 9, 12, 218);
+	FillRGBABlend(panelX, panelY, panelWidth, 1, 176, 184, 195, 235);
+	FillRGBABlend(panelX, panelY + 1, panelWidth, 1, 48, 54, 62, 220);
+	FillRGBABlend(panelX, panelY + panelHeight - 2, panelWidth, 1, 0, 0, 0, 220);
+	FillRGBABlend(panelX, panelY, 1, panelHeight, 118, 126, 138, 190);
+	FillRGBABlend(panelX + panelWidth - 1, panelY, 1, panelHeight, 0, 0, 0, 210);
 
-	// Round clock, centered and visually independent from the side modules.
-	const int timerX = (ScreenWidth - timerWidth) / 2;
-	KERN_DrawHudPanel(timerX, panelY, timerWidth, panelHeight);
-	KERN_DrawHudLabel(timerX + 8, panelY + 2, timerX + timerWidth - 8, "ROUND");
+	const int separators[] = { healthEnd, fpsEnd, timerEnd, pingEnd, ammoEnd };
+	for (int i = 0; i < 5; ++i)
+		FillRGBABlend(separators[i], panelY + 7, 1, panelHeight - 14, 105, 113, 124, 125);
 
-	// Compact live performance readouts fit into the gaps beside the clock.
-	const int statWidth = max(56, min(64, ScreenWidth / 10));
-	const int fpsGap = timerX - (edge + healthWidth);
-	const int pingGap = (ScreenWidth - ammoWidth - edge) - (timerX + timerWidth);
-	const int fpsX = edge + healthWidth + max(0, (fpsGap - statWidth) / 2);
-	const int pingX = timerX + timerWidth + max(0, (pingGap - statWidth) / 2);
+	KERN_DrawHudLabel(panelX + 10, panelY + 3, healthEnd - 8, "HEALTH / ARMOR");
+	KERN_DrawHudLabel(healthEnd + 8, panelY + 3, fpsEnd - 6, "FPS");
+	KERN_DrawHudLabel(fpsEnd + 8, panelY + 3, timerEnd - 6, "ROUND");
+	KERN_DrawHudLabel(timerEnd + 8, panelY + 3, pingEnd - 6, "PING");
+	KERN_DrawHudLabel(pingEnd + 8, panelY + 3, ammoEnd - 6, "AMMO");
+	KERN_DrawHudLabel(ammoEnd + 8, panelY + 3, panelX + panelWidth - 8, "CASH");
+
 	const int fps = gHUD.m_flTimeDelta > 0.0001f
 		? min(999, (int)(1.0f / gHUD.m_flTimeDelta + 0.5f)) : 0;
 	const cl_entity_t* localEntity = gEngfuncs.GetLocalPlayer();
@@ -105,33 +109,16 @@ static void KERN_DrawHudRail(void)
 	const int ping = localPlayer > 0 && localPlayer <= MAX_PLAYERS
 		? max(0, min(999, g_PlayerInfoList[localPlayer].ping)) : 0;
 
-	if (fpsX + statWidth <= timerX && pingX + statWidth <= ScreenWidth - ammoWidth - edge)
-	{
-		KERN_DrawHudPanel(fpsX, panelY, statWidth, panelHeight);
-		KERN_DrawHudLabel(fpsX + 7, panelY + 2, fpsX + statWidth - 5, "FPS");
-		DrawUtils::DrawHudNumber(fpsX + 7, bottomValueY, DHN_3DIGITS | DHN_DRAWZERO,
-			fps, 220, 226, 234);
+	char value[32];
+	snprintf(value, sizeof(value), "%d", fps);
+	DrawUtils::DrawHudString(healthEnd + 8, valueY, fpsEnd - 6, value, 224, 230, 238);
+	snprintf(value, sizeof(value), "%d", gHUD.m_Timer.GetRemainingTime(gHUD.m_flTime));
+	DrawUtils::DrawHudString(fpsEnd + 8, valueY, timerEnd - 6, value, 224, 230, 238);
+	snprintf(value, sizeof(value), "%d", ping);
+	DrawUtils::DrawHudString(timerEnd + 8, valueY, pingEnd - 6, value, 224, 230, 238);
 
-		KERN_DrawHudPanel(pingX, panelY, statWidth, panelHeight);
-		KERN_DrawHudLabel(pingX + 7, panelY + 2, pingX + statWidth - 5, "PING");
-		DrawUtils::DrawHudNumber(pingX + 7, bottomValueY, DHN_3DIGITS | DHN_DRAWZERO,
-			ping, 220, 226, 234);
-	}
-
-	// Active weapon ammunition follows the engine's weapon-HUD hide flag.
-	const int ammoX = ScreenWidth - ammoWidth - edge;
-	if (!(gHUD.m_iHideHUDDisplay & HIDEHUD_WEAPONS))
-	{
-		KERN_DrawHudPanel(ammoX, panelY, ammoWidth, panelHeight);
-		KERN_DrawHudLabel(ammoX + 8, panelY + 2, ammoX + ammoWidth - 8, "AMMO");
-	}
-
-	// Cash stays in the stock top-right position, but gets its own matching module.
-	const int moneyX = ScreenWidth - moneyWidth - edge;
-	KERN_DrawHudPanel(moneyX, moneyY, moneyWidth, panelHeight);
-	KERN_DrawHudLabel(moneyX + 8, moneyY + 2, moneyX + moneyWidth - 8, "CASH");
+	// Cash remains in the stock top-right region; only its label is integrated here.
 }
-
 // Think
 void CHud::Think(void)
 {
