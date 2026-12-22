@@ -63,7 +63,7 @@ static void KERN_DrawHudLabel(int x, int y, int right, const char* label)
 
 static void KERN_DrawHudRail(void)
 {
-	if (!CS16_HudStyleModern(CS16_HUD_INVENTORY)
+	if (!CS16_HudStyleModern(CS16_HUD_BOTTOMBAR)
 		|| (gHUD.m_iHideHUDDisplay & HIDEHUD_ALL)
 		|| (gHUD.m_iHideHUDDisplay & HIDEHUD_HEALTH)
 		|| !(gHUD.m_iWeaponBits & (1 << WEAPON_SUIT))
