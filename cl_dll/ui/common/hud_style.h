@@ -1,9 +1,8 @@
 // Vanilla/modern HUD look selection.
 //
-// The client boots with the stock Counter-Strike 1.6 layout. Every element that
-// this port reworked is opt-in: either through the cl_hud_modern master switch
-// or through the element's own cvar, which overrides the master when set to 0
-// or 1 and follows it when left at -1.
+// The client boots with the modern HUD master switch enabled. Every reworked
+// element can still override the master through its own cvar when set to 0 or 1,
+// and follows the master when left at -1. Use hud_vanilla to restore stock styling.
 #ifndef CS16_HUD_STYLE_H
 #define CS16_HUD_STYLE_H
 
