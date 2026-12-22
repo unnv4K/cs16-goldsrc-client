@@ -544,6 +544,40 @@ bool CHudRadar::DrawOverviewRadar(float flTime, int teamNumber, int& rightEdge)
 	// Darken the stock overview just enough to keep markers readable.
 	CS16VGUI2_DrawHudRect(left, top, wide, tall, 0, 0, 0, 82);
 
+	// GoldSrc's HUD surface has no stencil clip. Mask the four square corners
+	// with opaque graphite scanlines to leave a genuinely circular map window.
+	const float maskRadius = (float)min(wide, tall) * 0.5f - 1.0f;
+	const float maskCenterX = left + wide * 0.5f;
+	const float maskCenterY = top + tall * 0.5f;
+	for (int row = 0; row < tall; ++row)
+	{
+		const float dy = (top + row + 0.5f) - maskCenterY;
+		const float inside = maskRadius * maskRadius - dy * dy;
+		if (inside <= 0.0f)
+		{
+			CS16VGUI2_DrawHudRect(left, top + row, wide, 1, 7, 9, 12, 242);
+			continue;
+		}
+		const int half = (int)sqrt(inside);
+		const int circleLeft = (int)maskCenterX - half;
+		const int circleRight = (int)maskCenterX + half;
+		if (circleLeft > left)
+			CS16VGUI2_DrawHudRect(left, top + row, circleLeft - left, 1, 7, 9, 12, 242);
+		if (circleRight < left + wide)
+			CS16VGUI2_DrawHudRect(circleRight, top + row, left + wide - circleRight, 1, 7, 9, 12, 242);
+	}
+	// Thin silver circumference, drawn as short scanline segments.
+	for (int row = 0; row < tall; ++row)
+	{
+		const float dy = (top + row + 0.5f) - maskCenterY;
+		const float inside = maskRadius * maskRadius - dy * dy;
+		if (inside <= 0.0f)
+			continue;
+		const int half = (int)sqrt(inside);
+		CS16VGUI2_DrawHudRect((int)maskCenterX - half, top + row, 1, 1, 166, 175, 188, 220);
+		CS16VGUI2_DrawHudRect((int)maskCenterX + half - 1, top + row, 1, 1, 166, 175, 188, 220);
+	}
+
 	auto projectMarker = [&](const Vector& world, bool clampToEdge, int& screenX, int& screenY) -> bool
 	{
 		float texU = 0.0f, texV = 0.0f;
