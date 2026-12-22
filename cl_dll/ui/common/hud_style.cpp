@@ -99,6 +99,53 @@ void ClientStatus_f()
 	gEngfuncs.Con_Printf( "crosshair=%g\n", CS16VGUI_GetCvarValue( "crosshair" ) );
 }
 
+void KernHudPreset_f( void )
+{
+	if( gEngfuncs.Cmd_Argc() < 2 )
+	{
+		gEngfuncs.Con_Printf( "usage: kern_hud_preset [classic|graphite|minimal]\\n" );
+		return;
+	}
+
+	const char *preset = gEngfuncs.Cmd_Argv( 1 );
+	if( !stricmp( preset, "classic" ) )
+	{
+		SetStyle( false );
+		gEngfuncs.Con_Printf( "KERN HUD preset: classic\\n" );
+		return;
+	}
+
+	if( stricmp( preset, "graphite" ) && stricmp( preset, "minimal" ) )
+	{
+		gEngfuncs.Con_Printf( "usage: kern_hud_preset [classic|graphite|minimal]\\n" );
+		return;
+	}
+
+	SetStyle( true );
+	gEngfuncs.Cvar_SetValue( "cl_radar_overview", 1.0f );
+	gEngfuncs.Cvar_SetValue( "cl_radar_stretch_compensation", 1.0f );
+	gEngfuncs.Cvar_SetValue( "cl_hud_bottombar", 1.0f );
+
+	if( !stricmp( preset, "minimal" ) )
+	{
+		gEngfuncs.Cvar_SetValue( "cl_radar_style", 0.0f );
+		gEngfuncs.Cvar_SetValue( "cl_team_roster", 0.0f );
+		gEngfuncs.Cvar_SetValue( "cl_hud_inventory", 0.0f );
+		gEngfuncs.Cvar_SetValue( "cl_killfeed_modern", 0.0f );
+		gEngfuncs.Cvar_SetValue( "cl_voice_modern", 0.0f );
+	}
+	else
+	{
+		gEngfuncs.Cvar_SetValue( "cl_radar_style", 1.0f );
+		gEngfuncs.Cvar_SetValue( "cl_team_roster", 1.0f );
+		gEngfuncs.Cvar_SetValue( "cl_hud_inventory", 1.0f );
+		gEngfuncs.Cvar_SetValue( "cl_killfeed_modern", 1.0f );
+		gEngfuncs.Cvar_SetValue( "cl_voice_modern", 1.0f );
+	}
+
+	gEngfuncs.Con_Printf( "KERN HUD preset: %s\\n", preset );
+}
+
 void HudStyle_f( void )
 {
 	if( gEngfuncs.Cmd_Argc() > 1 )
@@ -140,6 +187,7 @@ void CS16_HudStyleInit( void )
 	gEngfuncs.pfnAddCommand( "hud_modern",  HudModern_f );
 	gEngfuncs.pfnAddCommand( "hud_vanilla", HudVanilla_f );
 	gEngfuncs.pfnAddCommand( "hud_style",   HudStyle_f );
+	gEngfuncs.pfnAddCommand( "kern_hud_preset", KernHudPreset_f );
 	gEngfuncs.pfnAddCommand( "cs_client_status", ClientStatus_f );
 }
 
