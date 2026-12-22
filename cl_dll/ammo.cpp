@@ -1184,10 +1184,7 @@ int CHudAmmo::Draw(float flTime)
 			x = DrawUtils::DrawHudNumber(x, y, iFlags | DHN_3DIGITS, gWR.CountAmmo(pw->iAmmoType), r, g, b);
 		}
 
-		// Draw the ammo Icon
-		int iOffset = (m_pWeapon->rcAmmo.Height()) / 8;
-		SPR_Set(m_pWeapon->hAmmo, r, g, b);
-		SPR_DrawAdditive(0, x, y - iOffset, &m_pWeapon->rcAmmo);
+		// KERN uses a clean numeric ammo readout without the stock sprite.
 	}
 
 	// Does weapon have seconday ammo?
@@ -1202,10 +1199,7 @@ int CHudAmmo::Draw(float flTime)
 			x = ScreenWidth - 4 * AmmoWidth - iIconWidth;
 			x = DrawUtils::DrawHudNumber(x, y, iFlags | DHN_3DIGITS, gWR.CountAmmo(pw->iAmmo2Type), r, g, b);
 
-			// Draw the ammo Icon
-			SPR_Set(m_pWeapon->hAmmo2, r, g, b);
-			int iOffset = (m_pWeapon->rcAmmo2.Height()) / 8;
-			SPR_DrawAdditive(0, x, y - iOffset, &m_pWeapon->rcAmmo2);
+			// Secondary ammo remains numeric in the KERN module.
 		}
 	}
 
