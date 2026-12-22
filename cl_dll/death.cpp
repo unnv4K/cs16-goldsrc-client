@@ -161,7 +161,7 @@ int CHudDeathNotice::Draw(float flTime)
 					rowHeight - 2, 0, 0, 0, panelAlpha);
 				if (localEvent)
 					FillRGBABlend(x - 7, y - 3, 3, rowHeight - 2,
-						255, 160, 0, static_cast<int>(230 * fade));
+						190, 198, 208, static_cast<int>(230 * fade));
 			}
 
 			if (!notice.bSuicide)
@@ -174,7 +174,7 @@ int CHudDeathNotice::Draw(float flTime)
 
 			if (modern)
 			{
-				r = localEvent ? 255 : 235; g = localEvent ? 175 : 110; b = 25;
+				r = localEvent ? 235 : 190; g = localEvent ? 240 : 198; b = localEvent ? 245 : 208;
 				if (notice.bTeamKill)
 				{
 					r = 255; g = 45; b = 45;
