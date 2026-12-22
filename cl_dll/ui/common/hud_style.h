@@ -8,7 +8,7 @@
 
 enum CS16HudFeature
 {
-	CS16_HUD_RADAR = 0,       // square overview map instead of the radar sprite
+	CS16_HUD_RADAR = 0,       // circular overview map instead of the radar sprite
 	CS16_HUD_RADAR_GUIDE,     // rings and guide lines drawn over the radar
 	CS16_HUD_TOPBAR,          // top team roster with Steam avatars
 	CS16_HUD_SPECTATOR,       // reworked spectator layout and player card
@@ -16,6 +16,7 @@ enum CS16HudFeature
 	CS16_HUD_KILLFEED,        // panelled, fading kill feed
 	CS16_HUD_VOICE,           // panelled speaker list with Steam avatars
 	CS16_HUD_INVENTORY,       // persistent weapon and grenade list
+	CS16_HUD_BOTTOMBAR,       // KERN health, armor, cash, round clock and ammo modules
 	CS16_HUD_FEATURE_COUNT
 };
 
