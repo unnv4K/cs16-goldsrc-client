@@ -16,3 +16,40 @@ jobs:
     uses: ./.github/workflows/build-goldsrc.yml
     permissions:
       contents: read
+
+  desktop:
+    name: Build KERN Windows launcher
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish KERN launcher
+        shell: pwsh
+        run: dotnet publish .\launcher\KERN.Client.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .\publish\KERN
+      - name: Download client build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: cs16-steam-goldsrc-client-win32
+          path: .\publish\KERN\payload
+      - name: Package KERN
+        shell: pwsh
+        run: |
+          @'
+          KERN Client
+          ===========
+          Requires a licensed Steam installation of Counter-Strike 1.6.
+          Run KERN.Client.exe, locate the game, install KERN, then launch.
+          The launcher backs up the original client.dll and can restore it.
+          The game itself is not included.
+          '@ | Set-Content .\publish\KERN\README.txt
+          Compress-Archive -Path .\publish\KERN\* -DestinationPath .\publish\KERN-Client-Windows-x64.zip -Force
+      - name: Upload KERN package
+        uses: actions/upload-artifact@v4
+        with:
+          name: KERN-Client-Windows-x64
+          path: .\publish\KERN-Client-Windows-x64.zip
+          if-no-files-found: error
