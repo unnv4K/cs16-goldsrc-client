@@ -98,7 +98,8 @@ static void KERN_DrawHudRail(void)
 	const int pingX = timerX + timerWidth + 8;
 	const int fps = gHUD.m_flTimeDelta > 0.0001f
 		? min(999, (int)(1.0f / gHUD.m_flTimeDelta + 0.5f)) : 0;
-	const int localPlayer = gHUD.m_Scoreboard.m_iPlayerNum;
+	const cl_entity_t* localEntity = gEngfuncs.GetLocalPlayer();
+	const int localPlayer = localEntity ? localEntity->index : 0;
 	const int ping = localPlayer > 0 && localPlayer <= MAX_PLAYERS
 		? max(0, min(999, g_PlayerInfoList[localPlayer].ping)) : 0;
 
