@@ -167,6 +167,46 @@ Version 1.0 is ready when all of the following are true:
 | Text | English, Russian, UTF-8, CP1251, long server messages |
 | Optional APIs | Steam available/unavailable, Discord enabled/disabled |
 
+## Phase 5 — CS Toolkit in-game integration
+
+Goal: bring the useful CS Toolkit workflows into the native Steam GoldSrc client
+without turning the game into a separate launcher or breaking the stock client ABI.
+
+- [ ] Build a native in-game Toolkit hub using the existing VGUI2 viewport and
+  VGUI1/text fallbacks; do not use a fake external overlay as the in-game UI.
+- [ ] Connect HUD Studio to live HUD rendering: Graphite, Classic and Minimal
+  styles; silver/cyan/amber accents; scale, opacity, layout, per-element
+  visibility and saved presets. Preview values must be clearly marked as
+  samples until they are connected to live game state.
+- [ ] Keep the existing crosshair implementation and behavior unchanged during
+  this phase. Crosshair migration or redesign requires a separate explicit
+  approval.
+- [ ] Add Russian, English, Spanish and Ukrainian client UI resources, with a
+  safe English fallback for missing tokens.
+- [ ] Surface demo listing, playback, backup and deletion in the in-game hub,
+  using the engine's normal demo commands and the active installation's
+  cstrike directory.
+- [ ] Surface config browsing and backup/restore. Require the game to be closed
+  before replacing active config files, and preserve a restorable backup.
+- [ ] Add a normal server browser workflow for refresh, details and connect;
+  do not add hidden player tracking or gameplay assistance.
+- [ ] Add an explicit Steam runtime status/compatibility diagnostic. This
+  client targets Steam GoldSrc already; do not advertise a fake Non-Steam mode
+  or bypass Steam/VAC protections.
+- [ ] Verify the custom bomb inventory icon against the local player's actual
+  inventory state. It must not be driven by bomb-zone status or other players'
+  inventory.
+- [ ] Preserve the existing Steam avatar, profile-link and Rich Presence
+  integration, then validate it in a real Steam session.
+- [ ] Keep operations that require controlling other installations, launching
+  external processes, Windows startup/tray integration, or AutoHotkey scripts
+  in a small companion utility. A loaded client DLL cannot safely replace
+  itself or manage unrelated game processes.
+- [ ] Provide the round Toolkit icon through the Windows executable/shortcut
+  resource; a client.dll by itself has no desktop application icon.
+- [ ] Complete clean Win32 CI and local Steam GoldSrc smoke tests before calling
+  any migrated feature complete.
+
 ## Backlog policy
 
 Keep this file focused on milestones and release criteria. Concrete defects and
