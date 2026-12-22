@@ -412,13 +412,15 @@ int CHudRadar::Draw(float flTime)
 
 static void GetTeammateColor( int playerIndex, int& r, int& g, int& b )
 {
+	// Keep teammate markers in the same restrained graphite/silver palette.
+	// Voice and objective markers retain their distinct semantic highlights.
 	static const int palette[5][3] =
 	{
-		{ 245, 215, 70 },
-		{ 185, 115, 245 },
-		{ 75, 215, 115 },
-		{ 95, 175, 255 },
-		{ 245, 145, 65 }
+		{ 225, 230, 236 },
+		{ 190, 198, 208 },
+		{ 155, 165, 178 },
+		{ 205, 212, 220 },
+		{ 175, 184, 196 }
 	};
 	const int slot = playerIndex >= 1 ? ( ( playerIndex - 1 ) % 5 ) : 0;
 	r = palette[slot][0];
@@ -532,7 +534,7 @@ bool CHudRadar::DrawOverviewRadar(float flTime, int teamNumber, int& rightEdge)
 
 	// Darken the stock overview just enough to keep markers readable.
 	CS16VGUI2_DrawHudRect(left, top, wide, tall, 0, 0, 0, 82);
-	CS16VGUI2_DrawHudRect(left, top, wide, 2, 235, 155, 35, 220);
+	CS16VGUI2_DrawHudRect(left, top, wide, 2, 190, 198, 208, 220);
 	CS16VGUI2_DrawHudRect(left, top + tall - 2, wide, 2, 235, 155, 35, 220);
 	CS16VGUI2_DrawHudRect(left, top, 2, tall, 235, 155, 35, 220);
 	CS16VGUI2_DrawHudRect(left + wide - 2, top, 2, tall, 235, 155, 35, 220);
