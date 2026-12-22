@@ -26,6 +26,7 @@
 #endif
 
 #include "draw_util.h"
+#include "ui/common/hud_style.h"
 
 #define MAX_LOGO_FRAMES 56
 
