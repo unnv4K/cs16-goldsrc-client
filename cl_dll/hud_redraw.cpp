@@ -71,7 +71,6 @@ static void KERN_DrawHudRail(void)
 		return;
 
 	const int fontHeight = max(10, gHUD.m_iFontHeight);
-	const int labelHeight = max(8, fontHeight - 3);
 	const int bottomValueY = ScreenHeight - fontHeight - fontHeight / 2;
 	const int edge = 8;
 	const int panelHeight = fontHeight + 24;
