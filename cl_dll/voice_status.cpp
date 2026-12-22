@@ -241,8 +241,14 @@ int CVoiceStatus::Draw(float)
 		const int playerIndex = speakers[index].playerIndex;
 		const hud_player_info_t& info = speakers[index].info;
 
-		int teamColor[3] = { 255, 255, 255 };
+		int teamColor[3] = { 190, 198, 208 };
 		m_pHelper->GetPlayerTextColor(playerIndex, teamColor);
+		if (modern)
+		{
+			teamColor[0] = 190;
+			teamColor[1] = 198;
+			teamColor[2] = 208;
+		}
 
 		const int textWidth = DrawUtils::HudStringLen(info.name);
 		int iconX;
