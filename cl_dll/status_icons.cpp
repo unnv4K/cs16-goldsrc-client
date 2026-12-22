@@ -26,6 +26,7 @@
 #include "event_api.h"
 #include "com_weapons.h"
 #include "draw_util.h"
+#include "ui/common/hud_style.h"
 
 DECLARE_MESSAGE(m_StatusIcons, StatusIcon);
 
@@ -67,7 +68,7 @@ int CHudStatusIcons::Draw(float flTime)
 		{
 			// The server sends this icon only to the local bomb carrier.
 			// Render a KERN C4 badge instead of the stock yellow sprite.
-			if (!strcmp(m_IconList[i].szSpriteName, "c4"))
+			if (!strcmp(m_IconList[i].szSpriteName, "c4") && CS16_HudStyleModern(CS16_HUD_BOTTOMBAR))
 			{
 				y -= 22 + 5;
 				FillRGBABlend(x, y, 42, 22, 7, 9, 12, 210);
