@@ -31,6 +31,7 @@ FeatureCvar g_features[CS16_HUD_FEATURE_COUNT] =
 	{ "cl_killfeed_modern",      "kill feed panels and fading", NULL },
 	{ "cl_voice_modern",         "speaker list panels",         NULL },
 	{ "cl_hud_inventory",        "weapon and grenade inventory list", NULL },
+	{ "cl_hud_bottombar",        "KERN health, armor, cash, round clock and ammo modules", NULL },
 };
 
 cvar_t *g_pMaster = NULL;
