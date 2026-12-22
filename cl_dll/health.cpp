@@ -28,6 +28,7 @@
 #include "eventscripts.h"
 
 #include "draw_util.h"
+#include "ui/common/hud_style.h"
 
 #include "ev_hldm.h"
 #include "com_weapons.h"
@@ -267,12 +268,30 @@ int CHudHealth::Draw(float flTime)
 
 void CHudHealth::DrawHealthBar(float flTime)
 {
+	if (!CS16_HudStyleModern(CS16_HUD_BOTTOMBAR))
+	{
+		int r, g, b;
+		int a = 0, x, y;
+		int HealthWidth;
+		GetPainColor(r, g, b, a);
+		DrawUtils::ScaleColors(r, g, b, a);
+		if (gHUD.m_iWeaponBits & (1 << WEAPON_SUIT))
+		{
+			HealthWidth = gHUD.GetSpriteRect(gHUD.m_HUD_number_0).Width();
+			int CrossWidth = gHUD.GetSpriteRect(m_HUD_cross).Width();
+			y = ScreenHeight - gHUD.m_iFontHeight - gHUD.m_iFontHeight / 2;
+			x = CrossWidth / 2;
+			SPR_Set(gHUD.GetSprite(m_HUD_cross), r, g, b);
+			SPR_DrawAdditive(0, x, y, &gHUD.GetSpriteRect(m_HUD_cross));
+			x = CrossWidth + HealthWidth / 2;
+			DrawUtils::DrawHudNumber(x, y, DHN_3DIGITS | DHN_DRAWZERO, m_iHealth, r, g, b);
+		}
+		return;
+	}
+
 	int r, g, b, a = 0;
 	GetPainColor(r, g, b, a);
 	DrawUtils::ScaleColors(r, g, b, a);
-
-	// KERN uses text-only health values inside its graphite HUD module.
-	// The native health value and damage-feedback color are preserved.
 	if (gHUD.m_iWeaponBits & (1 << WEAPON_SUIT))
 		DrawUtils::DrawHudNumber(12, ScreenHeight - gHUD.m_iFontHeight - gHUD.m_iFontHeight / 2,
 			DHN_3DIGITS | DHN_DRAWZERO, m_iHealth, r, g, b);
