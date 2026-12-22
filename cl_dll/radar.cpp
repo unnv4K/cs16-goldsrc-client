@@ -650,32 +650,42 @@ bool CHudRadar::DrawOverviewRadar(float flTime, int teamNumber, int& rightEdge)
 	}
 
 	// KERN circular viewport: mask the square texture AFTER all native markers.
-	// The same server-authorized map and markers are rendered; only the silhouette changes.
-	const float radarRadius = (float)min(wide, tall) * 0.5f - 1.0f;
+	// Only the presentation changes; map data and marker visibility stay native.
+	const float radarRadius = (float)min(wide, tall) * 0.5f - 2.0f;
+	const float radarOuterRadius = radarRadius + 2.0f;
 	const float radarCenterX = left + wide * 0.5f;
 	const float radarCenterY = top + tall * 0.5f;
 	for( int row = 0; row < tall; ++row )
 	{
 		const float dy = (top + row + 0.5f) - radarCenterY;
 		const float inside = radarRadius * radarRadius - dy * dy;
+		const float outer = radarOuterRadius * radarOuterRadius - dy * dy;
 		const int halfSpan = inside > 0.0f ? (int)sqrt(inside) : 0;
+		const int outerHalfSpan = outer > 0.0f ? (int)sqrt(outer) : 0;
 		const int circleLeft = (int)(radarCenterX - halfSpan);
 		const int circleRight = (int)(radarCenterX + halfSpan);
+		const int outerLeft = (int)(radarCenterX - outerHalfSpan);
+		const int outerRight = (int)(radarCenterX + outerHalfSpan);
 		if( circleLeft > left )
 			CS16VGUI2_DrawHudRect(left, top + row, circleLeft - left, 1, 5, 7, 10, 255);
 		if( circleRight < left + wide )
 			CS16VGUI2_DrawHudRect(circleRight, top + row, left + wide - circleRight, 1, 5, 7, 10, 255);
+		if( outerHalfSpan > 0 )
+		{
+			CS16VGUI2_DrawHudRect(outerLeft, top + row, 1, 1, 0, 0, 0, 255);
+			CS16VGUI2_DrawHudRect(outerRight - 1, top + row, 1, 1, 0, 0, 0, 255);
+		}
 		if( halfSpan > 0 )
 		{
-			CS16VGUI2_DrawHudRect(circleLeft, top + row, 1, 1, 145, 153, 164, 235);
-			CS16VGUI2_DrawHudRect(circleRight - 1, top + row, 1, 1, 145, 153, 164, 235);
+			CS16VGUI2_DrawHudRect(circleLeft, top + row, 1, 1, 175, 183, 194, 245);
+			CS16VGUI2_DrawHudRect(circleRight - 1, top + row, 1, 1, 175, 183, 194, 245);
 		}
 	}
 	// Four short cardinal ticks give the radar a restrained instrument-panel finish.
-	CS16VGUI2_DrawHudRect((int)radarCenterX - 1, top + 2, 2, 5, 205, 211, 220, 210);
-	CS16VGUI2_DrawHudRect((int)radarCenterX - 1, top + tall - 7, 2, 5, 205, 211, 220, 210);
-	CS16VGUI2_DrawHudRect(left + 2, (int)radarCenterY - 1, 5, 2, 205, 211, 220, 210);
-	CS16VGUI2_DrawHudRect(left + wide - 7, (int)radarCenterY - 1, 5, 2, 205, 211, 220, 210);
+	CS16VGUI2_DrawHudRect((int)radarCenterX - 1, top + 3, 2, 4, 205, 211, 220, 220);
+	CS16VGUI2_DrawHudRect((int)radarCenterX - 1, top + tall - 7, 2, 4, 205, 211, 220, 220);
+	CS16VGUI2_DrawHudRect(left + 3, (int)radarCenterY - 1, 4, 2, 205, 211, 220, 220);
+	CS16VGUI2_DrawHudRect(left + wide - 7, (int)radarCenterY - 1, 4, 2, 205, 211, 220, 220);
 
 	if( cl_radar_show_location->value > 0.0f )
 		DrawPlayerLocation(left + wide / 2, top + tall + 5);
