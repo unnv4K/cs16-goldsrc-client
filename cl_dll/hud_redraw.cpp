@@ -94,8 +94,10 @@ static void KERN_DrawHudRail(void)
 
 	// Compact live performance readouts fit into the gaps beside the clock.
 	const int statWidth = max(56, min(64, ScreenWidth / 10));
-	const int fpsX = edge + healthWidth + 8;
-	const int pingX = timerX + timerWidth + 8;
+	const int fpsGap = timerX - (edge + healthWidth);
+	const int pingGap = (ScreenWidth - ammoWidth - edge) - (timerX + timerWidth);
+	const int fpsX = edge + healthWidth + max(0, (fpsGap - statWidth) / 2);
+	const int pingX = timerX + timerWidth + max(0, (pingGap - statWidth) / 2);
 	const int fps = gHUD.m_flTimeDelta > 0.0001f
 		? min(999, (int)(1.0f / gHUD.m_flTimeDelta + 0.5f)) : 0;
 	const cl_entity_t* localEntity = gEngfuncs.GetLocalPlayer();
