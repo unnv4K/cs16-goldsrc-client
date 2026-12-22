@@ -83,24 +83,24 @@ static void KERN_DrawHudRail(void)
 
 	// Combined health + armor module.
 	KERN_DrawHudPanel(edge, panelY, healthWidth, panelHeight);
-	KERN_DrawHudLabel(edge + 8, panelY + 3, edge + healthWidth / 2 - 4, "HEALTH");
-	KERN_DrawHudLabel(edge + healthWidth / 2 + 5, panelY + 3, edge + healthWidth - 7, "ARMOR");
+	KERN_DrawHudLabel(edge + 8, panelY + 2, edge + healthWidth / 2 - 4, "HEALTH");
+	KERN_DrawHudLabel(edge + healthWidth / 2 + 5, panelY + 2, edge + healthWidth - 7, "ARMOR");
 	FillRGBABlend(edge + healthWidth / 2, panelY + 4, 1, panelHeight - 9, 105, 113, 124, 110);
 
 	// Round clock, centered and visually independent from the side modules.
 	const int timerX = (ScreenWidth - timerWidth) / 2;
 	KERN_DrawHudPanel(timerX, panelY, timerWidth, panelHeight);
-	KERN_DrawHudLabel(timerX + 8, panelY + 3, timerX + timerWidth - 8, "ROUND");
+	KERN_DrawHudLabel(timerX + 8, panelY + 2, timerX + timerWidth - 8, "ROUND");
 
 	// Active weapon ammunition.
 	const int ammoX = ScreenWidth - ammoWidth - edge;
 	KERN_DrawHudPanel(ammoX, panelY, ammoWidth, panelHeight);
-	KERN_DrawHudLabel(ammoX + 8, panelY + 3, ammoX + ammoWidth - 8, "AMMO");
+	KERN_DrawHudLabel(ammoX + 8, panelY + 2, ammoX + ammoWidth - 8, "AMMO");
 
 	// Cash stays in the stock top-right position, but gets its own matching module.
 	const int moneyX = ScreenWidth - moneyWidth - edge;
 	KERN_DrawHudPanel(moneyX, moneyY, moneyWidth, panelHeight);
-	KERN_DrawHudLabel(moneyX + 8, moneyY + 3, moneyX + moneyWidth - 8, "CASH");
+	KERN_DrawHudLabel(moneyX + 8, moneyY + 2, moneyX + moneyWidth - 8, "CASH");
 }
 
 // Think
