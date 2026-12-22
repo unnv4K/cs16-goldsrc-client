@@ -69,7 +69,7 @@ VAC-secured servers with a modified client module. Test it locally first.
 - Client-side weapon prediction and reconciliation through `HUD_PostRunCmd`.
 - Restored Counter-Strike studio renderer, gait animation, and weapon events.
 - Original CS HUD sprites and glyphs, with a Unicode fallback per string.
-- Vanilla HUD layout by default; the reworked look is opt-in per element.
+- Modern HUD styling enabled by default; each reworked element can still be overridden individually, and `hud_vanilla` restores the stock layout.
 - Optional Steam avatars in the scoreboard, top roster, and spectator HUD.
 - Improved kill feed, voice speaker display, overview radar, and spectator UI.
 - Correct widescreen sniper scope rendering.
