@@ -289,9 +289,10 @@ void CHudHealth::DrawHealthBar(float flTime)
 		return;
 	}
 
-	int r, g, b, a = 0;
-	GetPainColor(r, g, b, a);
-	DrawUtils::ScaleColors(r, g, b, a);
+	int r = 220, g = 226, b = 234, a = 0;
+	// KERN uses a stable silver readout; damage direction and pain feedback
+	// remain handled by the native damage indicators below.
+	DrawUtils::ScaleColors(r, g, b, MIN_ALPHA);
 	if (gHUD.m_iWeaponBits & (1 << WEAPON_SUIT))
 		DrawUtils::DrawHudNumber(12, ScreenHeight - gHUD.m_iFontHeight - gHUD.m_iFontHeight / 2,
 			DHN_3DIGITS | DHN_DRAWZERO, m_iHealth, r, g, b);
