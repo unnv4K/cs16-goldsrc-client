@@ -38,6 +38,7 @@ version.
 #include "parsemsg.h"
 #include <string.h>
 #include "draw_util.h"
+#include "ui/common/hud_style.h"
 
 DECLARE_MESSAGE(m_Money, Money)
 DECLARE_MESSAGE(m_Money, BlinkAcct)
@@ -138,7 +139,11 @@ int CHudMoney::Draw(float flTime)
 
 	DrawUtils::ScaleColors( r, g, b, alphaBalance );
 
-	// KERN displays the amount without the stock dollar sprite.
+	if (!CS16_HudStyleModern(CS16_HUD_BOTTOMBAR))
+	{
+		SPR_Set(m_hDollar.spr, r, g, b);
+		SPR_DrawAdditive(0, x, y, &m_hDollar.rect);
+	}
 
 	DrawUtils::DrawHudNumber2( x + iDollarWidth, y, false, 5, m_iMoneyCount, r, g, b );
 	FillRGBA(x + iDollarWidth / 4, y + gHUD.m_iFontHeight / 4, 2, 2, r, g, b, alphaBalance );
