@@ -138,8 +138,7 @@ int CHudMoney::Draw(float flTime)
 
 	DrawUtils::ScaleColors( r, g, b, alphaBalance );
 
-	SPR_Set(m_hDollar.spr, r, g, b);
-	SPR_DrawAdditive(0, x, y, &m_hDollar.rect);
+	// KERN displays the amount without the stock dollar sprite.
 
 	DrawUtils::DrawHudNumber2( x + iDollarWidth, y, false, 5, m_iMoneyCount, r, g, b );
 	FillRGBA(x + iDollarWidth / 4, y + gHUD.m_iFontHeight / 4, 2, 2, r, g, b, alphaBalance );
