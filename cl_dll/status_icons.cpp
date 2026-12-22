@@ -25,6 +25,7 @@
 #include "parsemsg.h"
 #include "event_api.h"
 #include "com_weapons.h"
+#include "draw_util.h"
 
 DECLARE_MESSAGE(m_StatusIcons, StatusIcon);
 
@@ -64,15 +65,25 @@ int CHudStatusIcons::Draw(float flTime)
 	{
 		if (m_IconList[i].spr)
 		{
-			y -= (m_IconList[i].rc.Height()) + 5;
-
-			// The server sends the c4 status icon to the local carrier. Keep
-			// that inventory indicator steady and silver; bomb-zone state is
-			// unrelated to whether this player owns the bomb.
+			// The server sends this icon only to the local bomb carrier.
+			// Render a KERN C4 badge instead of the stock yellow sprite.
 			if (!strcmp(m_IconList[i].szSpriteName, "c4"))
-				SPR_Set(m_IconList[i].spr, 190, 198, 208);
-			else
-				SPR_Set(m_IconList[i].spr, m_IconList[i].r, m_IconList[i].g, m_IconList[i].b);
+			{
+				y -= 22 + 5;
+				FillRGBABlend(x, y, 42, 22, 7, 9, 12, 210);
+				FillRGBABlend(x, y, 42, 1, 164, 172, 184, 225);
+				FillRGBABlend(x, y + 21, 42, 1, 0, 0, 0, 220);
+				// Minimal silver bomb silhouette.
+				FillRGBA(x + 6, y + 7, 12, 10, 190, 198, 208, 255);
+				FillRGBA(x + 9, y + 4, 6, 3, 190, 198, 208, 255);
+				FillRGBA(x + 13, y + 2, 4, 2, 190, 198, 208, 255);
+				FillRGBA(x + 8, y + 9, 8, 6, 7, 9, 12, 255);
+				DrawUtils::DrawHudString(x + 23, y + 6, x + 40, (char*)"C4", 220, 226, 234);
+				continue;
+			}
+
+			y -= (m_IconList[i].rc.Height()) + 5;
+			SPR_Set(m_IconList[i].spr, m_IconList[i].r, m_IconList[i].g, m_IconList[i].b);
 			SPR_DrawAdditive(0, x, y, &m_IconList[i].rc);
 		}
 	}
