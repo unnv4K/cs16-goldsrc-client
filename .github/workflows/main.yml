@@ -19,6 +19,7 @@ jobs:
 
   desktop:
     name: Build KERN Windows launcher
+    needs: build
     runs-on: windows-latest
     steps:
       - name: Checkout
