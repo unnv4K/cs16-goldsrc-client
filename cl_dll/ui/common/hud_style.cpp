@@ -131,7 +131,7 @@ void CS16_HudStyleInit( void )
 
 	g_bInitialized = true;
 
-	g_pMaster = CVAR_CREATE( "cl_hud_modern", "0", FCVAR_ARCHIVE );
+	g_pMaster = CVAR_CREATE( "cl_hud_modern", "1", FCVAR_ARCHIVE );
 
 	for( int i = 0; i < CS16_HUD_FEATURE_COUNT; i++ )
 		g_features[i].cvar = CVAR_CREATE( g_features[i].name, "-1", FCVAR_ARCHIVE );
