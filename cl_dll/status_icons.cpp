@@ -66,9 +66,13 @@ int CHudStatusIcons::Draw(float flTime)
 		{
 			y -= (m_IconList[i].rc.Height()) + 5;
 
-			if (g_bInBombZone && !strcmp(m_IconList[i].szSpriteName, "c4") && ((int)(flTime * 10) % 2))
-				SPR_Set(m_IconList[i].spr, 255, 16, 16);
-			else SPR_Set(m_IconList[i].spr, m_IconList[i].r, m_IconList[i].g, m_IconList[i].b);
+			// The server sends the c4 status icon to the local carrier. Keep
+			// that inventory indicator steady and silver; bomb-zone state is
+			// unrelated to whether this player owns the bomb.
+			if (!strcmp(m_IconList[i].szSpriteName, "c4"))
+				SPR_Set(m_IconList[i].spr, 190, 198, 208);
+			else
+				SPR_Set(m_IconList[i].spr, m_IconList[i].r, m_IconList[i].g, m_IconList[i].b);
 			SPR_DrawAdditive(0, x, y, &m_IconList[i].rc);
 		}
 	}
