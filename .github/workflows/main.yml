@@ -1,0 +1,18 @@
+name: KERN Client - Main Build
+
+on:
+  push:
+    branches:
+      - hud-graphite-silver
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Steam GoldSrc client
+    uses: ./.github/workflows/build-goldsrc.yml
+    permissions:
+      contents: read
