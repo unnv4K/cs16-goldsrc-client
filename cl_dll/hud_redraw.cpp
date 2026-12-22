@@ -118,10 +118,13 @@ static void KERN_DrawHudRail(void)
 			ping, 220, 226, 234);
 	}
 
-	// Active weapon ammunition.
+	// Active weapon ammunition follows the engine's weapon-HUD hide flag.
 	const int ammoX = ScreenWidth - ammoWidth - edge;
-	KERN_DrawHudPanel(ammoX, panelY, ammoWidth, panelHeight);
-	KERN_DrawHudLabel(ammoX + 8, panelY + 2, ammoX + ammoWidth - 8, "AMMO");
+	if (!(gHUD.m_iHideHUDDisplay & HIDEHUD_WEAPONS))
+	{
+		KERN_DrawHudPanel(ammoX, panelY, ammoWidth, panelHeight);
+		KERN_DrawHudLabel(ammoX + 8, panelY + 2, ammoX + ammoWidth - 8, "AMMO");
+	}
 
 	// Cash stays in the stock top-right position, but gets its own matching module.
 	const int moneyX = ScreenWidth - moneyWidth - edge;
