@@ -47,12 +47,18 @@ static void KERN_DrawHudPanel(int x, int y, int width, int height)
 {
 	if (width <= 0 || height <= 0)
 		return;
-	FillRGBABlend(x, y, width, height, 7, 9, 12, 190);
-	FillRGBABlend(x, y, width, 1, 150, 158, 168, 205);
-	FillRGBABlend(x, y + height - 2, width, 1, 0, 0, 0, 190);
-	FillRGBABlend(x, y, 2, height, 92, 100, 110, 150);
-	FillRGBABlend(x + width - 2, y, 2, height, 0, 0, 0, 170);
-	FillRGBABlend(x + 7, y + height - 4, width - 14, 2, 178, 184, 192, 150);
+	FillRGBABlend(x, y, width, height, 7, 9, 12, 205);
+	FillRGBABlend(x, y, width, 1, 164, 172, 184, 225);
+	FillRGBABlend(x, y + 1, width, 1, 42, 47, 54, 220);
+	FillRGBABlend(x, y + height - 2, width, 1, 0, 0, 0, 210);
+	FillRGBABlend(x, y, 2, height, 105, 113, 124, 175);
+	FillRGBABlend(x + width - 2, y, 2, height, 0, 0, 0, 190);
+	FillRGBABlend(x + 7, y + height - 4, width - 14, 1, 178, 184, 194, 125);
+}
+
+static void KERN_DrawHudLabel(int x, int y, int right, const char* label)
+{
+	DrawUtils::DrawHudString(x, y, right, (char*)label, 130, 139, 151);
 }
 
 static void KERN_DrawHudRail(void)
@@ -65,18 +71,38 @@ static void KERN_DrawHudRail(void)
 		return;
 
 	const int fontHeight = max(10, gHUD.m_iFontHeight);
-	const int panelHeight = fontHeight + 12;
-	const int panelY = ScreenHeight - fontHeight - fontHeight / 2 - 7;
+	const int labelHeight = max(8, fontHeight - 3);
+	const int bottomValueY = ScreenHeight - fontHeight - fontHeight / 2;
 	const int edge = 8;
-	const int healthWidth = max(92, min(116, ScreenWidth / 5));
-	const int ammoWidth = max(132, min(164, ScreenWidth / 4));
-	const int timerWidth = max(112, min(136, ScreenWidth / 5));
+	const int panelHeight = fontHeight + 16;
+	const int panelY = bottomValueY - 7;
+	const int healthWidth = max(174, min(194, ScreenWidth / 4));
+	const int ammoWidth = max(144, min(164, ScreenWidth / 4));
+	const int timerWidth = max(118, min(138, ScreenWidth / 5));
+	const int moneyWidth = max(124, min(144, ScreenWidth / 5));
+	const int moneyY = MONEY_YPOS - 7;
 
+	// Combined health + armor module.
 	KERN_DrawHudPanel(edge, panelY, healthWidth, panelHeight);
-	KERN_DrawHudPanel(ScreenWidth - ammoWidth - edge, panelY, ammoWidth, panelHeight);
-	KERN_DrawHudPanel((ScreenWidth - timerWidth) / 2, panelY, timerWidth, panelHeight);
-}
+	KERN_DrawHudLabel(edge + 8, panelY + 3, edge + healthWidth / 2 - 4, "HEALTH");
+	KERN_DrawHudLabel(edge + healthWidth / 2 + 5, panelY + 3, edge + healthWidth - 7, "ARMOR");
+	FillRGBABlend(edge + healthWidth / 2, panelY + 4, 1, panelHeight - 9, 105, 113, 124, 110);
 
+	// Round clock, centered and visually independent from the side modules.
+	const int timerX = (ScreenWidth - timerWidth) / 2;
+	KERN_DrawHudPanel(timerX, panelY, timerWidth, panelHeight);
+	KERN_DrawHudLabel(timerX + 8, panelY + 3, timerX + timerWidth - 8, "ROUND");
+
+	// Active weapon ammunition.
+	const int ammoX = ScreenWidth - ammoWidth - edge;
+	KERN_DrawHudPanel(ammoX, panelY, ammoWidth, panelHeight);
+	KERN_DrawHudLabel(ammoX + 8, panelY + 3, ammoX + ammoWidth - 8, "AMMO");
+
+	// Cash stays in the stock top-right position, but gets its own matching module.
+	const int moneyX = ScreenWidth - moneyWidth - edge;
+	KERN_DrawHudPanel(moneyX, moneyY, moneyWidth, panelHeight);
+	KERN_DrawHudLabel(moneyX + 8, moneyY + 3, moneyX + moneyWidth - 8, "CASH");
+}
 
 // Think
 void CHud::Think(void)
