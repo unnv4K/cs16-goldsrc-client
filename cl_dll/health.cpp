@@ -289,7 +289,7 @@ void CHudHealth::DrawHealthBar(float flTime)
 		return;
 	}
 
-	int r = 220, g = 226, b = 234, a = 0;
+	int r = 220, g = 226, b = 234;
 	// KERN uses a stable silver readout; damage direction and pain feedback
 	// remain handled by the native damage indicators below.
 	DrawUtils::ScaleColors(r, g, b, MIN_ALPHA);
