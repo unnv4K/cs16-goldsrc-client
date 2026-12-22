@@ -102,15 +102,18 @@ static void KERN_DrawHudRail(void)
 	const int ping = localPlayer > 0 && localPlayer <= MAX_PLAYERS
 		? max(0, min(999, g_PlayerInfoList[localPlayer].ping)) : 0;
 
-	KERN_DrawHudPanel(fpsX, panelY, statWidth, panelHeight);
-	KERN_DrawHudLabel(fpsX + 7, panelY + 2, fpsX + statWidth - 5, "FPS");
-	DrawUtils::DrawHudNumber(fpsX + 7, bottomValueY, DHN_3DIGITS | DHN_DRAWZERO,
-		fps, 220, 226, 234);
+	if (fpsX + statWidth <= timerX && pingX + statWidth <= ScreenWidth - ammoWidth - edge)
+	{
+		KERN_DrawHudPanel(fpsX, panelY, statWidth, panelHeight);
+		KERN_DrawHudLabel(fpsX + 7, panelY + 2, fpsX + statWidth - 5, "FPS");
+		DrawUtils::DrawHudNumber(fpsX + 7, bottomValueY, DHN_3DIGITS | DHN_DRAWZERO,
+			fps, 220, 226, 234);
 
-	KERN_DrawHudPanel(pingX, panelY, statWidth, panelHeight);
-	KERN_DrawHudLabel(pingX + 7, panelY + 2, pingX + statWidth - 5, "PING");
-	DrawUtils::DrawHudNumber(pingX + 7, bottomValueY, DHN_3DIGITS | DHN_DRAWZERO,
-		ping, 220, 226, 234);
+		KERN_DrawHudPanel(pingX, panelY, statWidth, panelHeight);
+		KERN_DrawHudLabel(pingX + 7, panelY + 2, pingX + statWidth - 5, "PING");
+		DrawUtils::DrawHudNumber(pingX + 7, bottomValueY, DHN_3DIGITS | DHN_DRAWZERO,
+			ping, 220, 226, 234);
+	}
 
 	// Active weapon ammunition.
 	const int ammoX = ScreenWidth - ammoWidth - edge;
