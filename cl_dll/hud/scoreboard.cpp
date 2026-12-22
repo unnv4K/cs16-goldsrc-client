@@ -509,19 +509,19 @@ void CHudScoreboard :: DrawScoreboardToolbar()
 		const int height = btn.bottom - btn.top;
 		if ( active )
 		{
-			CS16VGUI2_DrawHudOverlayRect( btn.left, btn.top, width, height, 220, 75, 70, 255 );
+			CS16VGUI2_DrawHudOverlayRect( btn.left, btn.top, width, height, 190, 195, 200, 255 );
 			CS16VGUI2_DrawHudOverlayRect( btn.left + 1, btn.top + 1, width - 2, height - 2,
-				hovered ? 110 : 70, hovered ? 34 : 22, hovered ? 30 : 20, 245 );
+				hovered ? 105 : 58, hovered ? 110 : 62, hovered ? 115 : 68, 245 );
 			DrawUtils::DrawHudOverlayString( btn.left + padX, btn.top + ( height - textHeight ) / 2,
-				btn.right - padX, label, 255, 195, 185 );
+				btn.right - padX, label, 235, 238, 242 );
 		}
 		else
 		{
-			CS16VGUI2_DrawHudOverlayRect( btn.left, btn.top, width, height, 255, 140, 0, 255 );
+			CS16VGUI2_DrawHudOverlayRect( btn.left, btn.top, width, height, 190, 195, 200, 255 );
 			CS16VGUI2_DrawHudOverlayRect( btn.left + 1, btn.top + 1, width - 2, height - 2,
-				hovered ? 150 : 12, hovered ? 83 : 9, hovered ? 0 : 5, hovered ? 170 : 240 );
+				hovered ? 92 : 12, hovered ? 98 : 14, hovered ? 105 : 18, hovered ? 190 : 240 );
 			DrawUtils::DrawHudOverlayString( btn.left + padX, btn.top + ( height - textHeight ) / 2,
-				btn.right - padX, label, 255, 215, 155 );
+				btn.right - padX, label, 220, 225, 232 );
 		}
 	};
 
@@ -621,19 +621,19 @@ void CHudScoreboard :: DrawPlayerMenu()
 	const int right = m_menuLeft + m_menuWidth;
 	const int textOffset = ( m_menuRowHeight - textHeight ) / 2;
 
-	CS16VGUI2_DrawHudOverlayRect( m_menuLeft, m_menuTop, m_menuWidth, height, 255, 140, 0, 255 );
+	CS16VGUI2_DrawHudOverlayRect( m_menuLeft, m_menuTop, m_menuWidth, height, 190, 195, 200, 255 );
 	CS16VGUI2_DrawHudOverlayRect( m_menuLeft + 1, m_menuTop + 1, m_menuWidth - 2, height - 2, 12, 9, 5, 255 );
 	DrawUtils::DrawHudOverlayString( m_menuLeft + inset, m_menuTop + textOffset, right - inset,
-		player.name, 255, 173, 67 );
-	CS16VGUI2_DrawHudOverlayRect( m_menuLeft + 1, m_menuTop + m_menuRowHeight, m_menuWidth - 2, 1, 148, 82, 0, 220 );
+		player.name, 235, 238, 242 );
+	CS16VGUI2_DrawHudOverlayRect( m_menuLeft + 1, m_menuTop + m_menuRowHeight, m_menuWidth - 2, 1, 105, 112, 120, 220 );
 	for ( int i = 0; i < count; ++i )
 	{
 		const int top = m_menuTop + ( i + 1 ) * m_menuRowHeight;
 		if ( m_pointerX >= m_menuLeft && m_pointerX < right &&
 			m_pointerY >= top && m_pointerY < top + m_menuRowHeight )
-			CS16VGUI2_DrawHudOverlayRect( m_menuLeft + 1, top + 1, m_menuWidth - 2, m_menuRowHeight - 2, 150, 83, 0, 154 );
+			CS16VGUI2_DrawHudOverlayRect( m_menuLeft + 1, top + 1, m_menuWidth - 2, m_menuRowHeight - 2, 105, 112, 120, 90 );
 		DrawUtils::DrawHudOverlayString( m_menuLeft + inset, top + textOffset, right - inset,
-			labels[i], 255, 215, 155 );
+			labels[i], 220, 225, 232 );
 	}
 }
 
@@ -748,10 +748,10 @@ int CHudScoreboard :: DrawScoreboard( float fTime )
 		const int wide = xend - xstart;
 		const int tall = yend - ystart;
 		FillScoreboardRect( xstart, ystart, wide, tall, m_colors.r, m_colors.g, m_colors.b, m_colors.a );
-		FillScoreboardRect( xstart, ystart, wide, 1, 255, 140, 0, 255 );
-		FillScoreboardRect( xstart, yend - 1, wide, 1, 255, 140, 0, 255 );
-		FillScoreboardRect( xstart, ystart + 1, 1, tall - 2, 255, 140, 0, 255 );
-		FillScoreboardRect( xend - 1, ystart + 1, 1, tall - 2, 255, 140, 0, 255 );
+		FillScoreboardRect( xstart, ystart, wide, 1, 190, 195, 200, 255 );
+		FillScoreboardRect( xstart, yend - 1, wide, 1, 190, 195, 200, 255 );
+		FillScoreboardRect( xstart, ystart + 1, 1, tall - 2, 190, 195, 200, 255 );
+		FillScoreboardRect( xend - 1, ystart + 1, 1, tall - 2, 190, 195, 200, 255 );
 	}
 	else
 		DrawUtils::DrawRectangle( xstart, ystart, xend - xstart, yend - ystart,
@@ -783,7 +783,7 @@ int CHudScoreboard :: DrawScoreboard( float fTime )
 	DrawUtils::DrawHudStringReverse( PING_POS_END(), ypos, PING_POS_START(), "PING", 255, 140, 0 );
 
 	const int separatorY = ystart + separatorOffset;
-	FillScoreboardRect( xstart, separatorY, xend - xstart, 1, 255, 140, 0, 255 );
+	FillScoreboardRect( xstart, separatorY, xend - xstart, 1, 190, 195, 200, 255 );
 
 	int nextRowY = ystart + spacing.headerHeight;
 	if ( teamCount > 0 )
