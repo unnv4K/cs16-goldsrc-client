@@ -85,19 +85,15 @@ int CHudTimer::Draw( float fTime )
 
 	DrawUtils::ScaleColors( r, g, b, MIN_ALPHA );
 
-	int iWatchWidth = gHUD.GetSpriteRect(m_HUD_timer).Width();
 	int iDigitWidth = gHUD.GetSpriteRect(gHUD.m_HUD_number_0).Width();
 	int iColonWidth = iDigitWidth / 2;
 
 	// Always reserve space for 2 digits for minutes to keep layout consistent
-	int totalWidth = iWatchWidth + 2 * iDigitWidth + iColonWidth + 2 * iDigitWidth;
+	int totalWidth = 2 * iDigitWidth + iColonWidth + 2 * iDigitWidth;
 
 	int x = (ScreenWidth - totalWidth) / 2;
 	int y = ScreenHeight - 1.5 * gHUD.m_iFontHeight;
 
-	SPR_Set(gHUD.GetSprite(m_HUD_timer), r, g, b);
-	SPR_DrawAdditive(0, x, y, &gHUD.GetSpriteRect(m_HUD_timer));
-	x += iWatchWidth;
 
 	if (minutes < 10)
 		// Shift x to the right by one digit width to reserve space for the leading zero, then draw 1 digit without the leading zero
