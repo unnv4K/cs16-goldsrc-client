@@ -74,13 +74,13 @@ static void KERN_DrawHudRail(void)
 	const int labelHeight = max(8, fontHeight - 3);
 	const int bottomValueY = ScreenHeight - fontHeight - fontHeight / 2;
 	const int edge = 8;
-	const int panelHeight = fontHeight + 16;
-	const int panelY = bottomValueY - 7;
+	const int panelHeight = fontHeight + 24;
+	const int panelY = bottomValueY - 14;
 	const int healthWidth = max(174, min(194, ScreenWidth / 4));
 	const int ammoWidth = max(144, min(164, ScreenWidth / 4));
 	const int timerWidth = max(118, min(138, ScreenWidth / 5));
 	const int moneyWidth = max(124, min(144, ScreenWidth / 5));
-	const int moneyY = MONEY_YPOS - 7;
+	const int moneyY = MONEY_YPOS - 14;
 
 	// Combined health + armor module.
 	KERN_DrawHudPanel(edge, panelY, healthWidth, panelHeight);
