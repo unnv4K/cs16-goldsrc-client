@@ -85,6 +85,7 @@ static byte	data2D[BLOCK_SIZE_MAX*4];	// intermediate texbuffer
 // the radar covers: 32 reaches 2048 units, which puts most of a map inside the
 // dial and leaves every marker huddled near the middle.
 static cvar_t *cl_radar_scale = NULL;
+static cvar_t *cl_radar_stretch_compensation = NULL;
 
 DECLARE_MESSAGE(m_Radar, Radar)
 DECLARE_MESSAGE(m_Radar, BombDrop)
@@ -111,6 +112,7 @@ int CHudRadar::Init()
 	cl_radartype = CVAR_CREATE( "cl_radartype", "0", FCVAR_ARCHIVE );
 	cl_radar_alpha = CVAR_CREATE( "cl_radar_alpha", "180", FCVAR_ARCHIVE );
 	cl_radar_scale = CVAR_CREATE( "cl_radar_scale", "32", FCVAR_ARCHIVE );
+	cl_radar_stretch_compensation = CVAR_CREATE( "cl_radar_stretch_compensation", "1", FCVAR_ARCHIVE );
 	cl_radar_show_location = CVAR_CREATE( "cl_radar_show_location", "1", FCVAR_ARCHIVE );
 	cl_radar_teammate_colors = CVAR_CREATE( "cl_radar_teammate_colors", "1", FCVAR_ARCHIVE );
 	cl_radar_overview_size = CVAR_CREATE( "cl_radar_overview_size", "100", FCVAR_ARCHIVE );
@@ -475,10 +477,17 @@ bool CHudRadar::GetOverviewBounds(int& left, int& top, int& wide, int& tall) con
 
 	float sizePct = cl_radar_overview_size ? cl_radar_overview_size->value : 100.0f;
 	sizePct = sizePct < 70.0f ? 70.0f : (sizePct > 160.0f ? 160.0f : sizePct);
-	const int baseWide = min(240, max(180, ScreenWidth / 8));
+	const int baseDiameter = min(240, max(180, ScreenWidth / 8));
 	const int maxAllowed = max(120, min(ScreenWidth / 2 - 60, ScreenHeight - 80));
-	wide = max(120, min(maxAllowed, (int)(baseWide * sizePct / 100.0f + 0.5f)));
-	tall = wide;
+	const int diameter = max(120, min(maxAllowed, (int)(baseDiameter * sizePct / 100.0f + 0.5f)));
+	tall = diameter;
+	// GoldSrc renders a 4:3 frame that is commonly stretched to 16:9.
+	// Compress the HUD-space width so the radar remains visually circular
+	// after the monitor stretches the frame horizontally.
+	const bool compensate = cl_radar_stretch_compensation &&
+		cl_radar_stretch_compensation->value != 0.0f &&
+		(ScreenWidth * 3 <= ScreenHeight * 4);
+	wide = compensate ? max(90, (diameter * 3 + 2) / 4) : diameter;
 	left = 8;
 	top = max(22, gHUD.GetCharHeight() + 8);
 	return true;
@@ -544,21 +553,20 @@ bool CHudRadar::DrawOverviewRadar(float flTime, int teamNumber, int& rightEdge)
 		float py = static_cast<float>(top) + ((texV - v0) / span) * static_cast<float>(tall - 1);
 		const float centerX = left + wide * 0.5f;
 		const float centerY = top + tall * 0.5f;
-		const float radius = (float)min(wide, tall) * 0.5f - 7.0f;
+		const float radiusX = (float)wide * 0.5f - 7.0f;
+		const float radiusY = (float)tall * 0.5f - 7.0f;
 		float dx = px - centerX;
 		float dy = py - centerY;
-		const float distanceSq = dx * dx + dy * dy;
-		if( distanceSq > radius * radius )
+		const float nx = dx / max(1.0f, radiusX);
+		const float ny = dy / max(1.0f, radiusY);
+		const float distanceSq = nx * nx + ny * ny;
+		if( distanceSq > 1.0f )
 		{
 			if( !clampToEdge )
 				return false;
-			const float distance = sqrt(distanceSq);
-			if( distance > 0.0f )
-			{
-				const float scale = radius / distance;
-				px = centerX + dx * scale;
-				py = centerY + dy * scale;
-			}
+			const float scale = 1.0f / sqrt(distanceSq);
+			px = centerX + dx * scale;
+			py = centerY + dy * scale;
 		}
 		screenX = static_cast<int>(px + 0.5f);
 		screenY = static_cast<int>(py + 0.5f);
@@ -651,17 +659,21 @@ bool CHudRadar::DrawOverviewRadar(float flTime, int teamNumber, int& rightEdge)
 
 	// KERN circular viewport: mask the square texture AFTER all native markers.
 	// Only the presentation changes; map data and marker visibility stay native.
-	const float radarRadius = (float)min(wide, tall) * 0.5f - 2.0f;
-	const float radarOuterRadius = radarRadius + 2.0f;
+	const float radarRadiusX = (float)wide * 0.5f - 2.0f;
+	const float radarRadiusY = (float)tall * 0.5f - 2.0f;
+	const float radarOuterRadiusX = radarRadiusX + 2.0f;
+	const float radarOuterRadiusY = radarRadiusY + 2.0f;
 	const float radarCenterX = left + wide * 0.5f;
 	const float radarCenterY = top + tall * 0.5f;
 	for( int row = 0; row < tall; ++row )
 	{
 		const float dy = (top + row + 0.5f) - radarCenterY;
-		const float inside = radarRadius * radarRadius - dy * dy;
-		const float outer = radarOuterRadius * radarOuterRadius - dy * dy;
-		const int halfSpan = inside > 0.0f ? (int)sqrt(inside) : 0;
-		const int outerHalfSpan = outer > 0.0f ? (int)sqrt(outer) : 0;
+		const float normalizedY = dy / max(1.0f, radarRadiusY);
+		const float outerNormalizedY = dy / max(1.0f, radarOuterRadiusY);
+		const float inside = 1.0f - normalizedY * normalizedY;
+		const float outer = 1.0f - outerNormalizedY * outerNormalizedY;
+		const int halfSpan = inside > 0.0f ? (int)(radarRadiusX * sqrt(inside)) : 0;
+		const int outerHalfSpan = outer > 0.0f ? (int)(radarOuterRadiusX * sqrt(outer)) : 0;
 		const int circleLeft = (int)(radarCenterX - halfSpan);
 		const int circleRight = (int)(radarCenterX + halfSpan);
 		const int outerLeft = (int)(radarCenterX - outerHalfSpan);
