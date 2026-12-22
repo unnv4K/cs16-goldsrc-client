@@ -534,6 +534,30 @@ bool CHudRadar::DrawOverviewRadar(float flTime, int teamNumber, int& rightEdge)
 
 	// Darken the stock overview just enough to keep markers readable.
 	CS16VGUI2_DrawHudRect(left, top, wide, tall, 0, 0, 0, 82);
+	// KERN circular radar mask: cover the four corners of the square overview.
+	// The underlying map and server-provided radar data are unchanged.
+	const float radarRadius = (float)min(wide, tall) * 0.5f - 1.0f;
+	const float radarCenterX = left + wide * 0.5f;
+	const float radarCenterY = top + tall * 0.5f;
+	for( int row = 0; row < tall; ++row )
+	{
+		const float dy = (top + row + 0.5f) - radarCenterY;
+		const float inside = radarRadius * radarRadius - dy * dy;
+		const int halfSpan = inside > 0.0f ? (int)sqrt(inside) : 0;
+		const int circleLeft = (int)(radarCenterX - halfSpan);
+		const int circleRight = (int)(radarCenterX + halfSpan);
+		if( circleLeft > left )
+			CS16VGUI2_DrawHudRect(left, top + row, circleLeft - left, 1, 5, 7, 10, 255);
+		if( circleRight < left + wide )
+			CS16VGUI2_DrawHudRect(circleRight, top + row, left + wide - circleRight, 1, 5, 7, 10, 255);
+		// Fine silver edge, one pixel per side.
+		if( halfSpan > 0 )
+		{
+			CS16VGUI2_DrawHudRect(circleLeft, top + row, 1, 1, 150, 158, 168, 210);
+			CS16VGUI2_DrawHudRect(circleRight - 1, top + row, 1, 1, 150, 158, 168, 210);
+		}
+	}
+
 	CS16VGUI2_DrawHudRect(left, top, wide, 2, 190, 198, 208, 220);
 	CS16VGUI2_DrawHudRect(left, top + tall - 2, wide, 2, 235, 155, 35, 220);
 	CS16VGUI2_DrawHudRect(left, top, 2, tall, 235, 155, 35, 220);
@@ -546,16 +570,23 @@ bool CHudRadar::DrawOverviewRadar(float flTime, int teamNumber, int& rightEdge)
 			return false;
 		float px = static_cast<float>(left) + ((texU - u0) / span) * static_cast<float>(wide - 1);
 		float py = static_cast<float>(top) + ((texV - v0) / span) * static_cast<float>(tall - 1);
-		const float minX = static_cast<float>(left + 5);
-		const float maxX = static_cast<float>(left + wide - 6);
-		const float minY = static_cast<float>(top + 5);
-		const float maxY = static_cast<float>(top + tall - 6);
-		if( px < minX || px > maxX || py < minY || py > maxY )
+		const float centerX = left + wide * 0.5f;
+		const float centerY = top + tall * 0.5f;
+		const float radius = (float)min(wide, tall) * 0.5f - 7.0f;
+		float dx = px - centerX;
+		float dy = py - centerY;
+		const float distanceSq = dx * dx + dy * dy;
+		if( distanceSq > radius * radius )
 		{
 			if( !clampToEdge )
 				return false;
-			px = px < minX ? minX : (px > maxX ? maxX : px);
-			py = py < minY ? minY : (py > maxY ? maxY : py);
+			const float distance = sqrt(distanceSq);
+			if( distance > 0.0f )
+			{
+				const float scale = radius / distance;
+				px = centerX + dx * scale;
+				py = centerY + dy * scale;
+			}
 		}
 		screenX = static_cast<int>(px + 0.5f);
 		screenY = static_cast<int>(py + 0.5f);
